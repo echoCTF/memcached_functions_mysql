@@ -106,6 +106,7 @@ long long memc_servers_set(__attribute__ ((unused)) UDF_INIT *initid,
     master_memc= memcached_create(NULL);
   if (master_memc == NULL)
   {
+    pthread_mutex_unlock(&memc_servers_mutex);
     *is_null= 1;
     return 0;
   }
@@ -113,12 +114,15 @@ long long memc_servers_set(__attribute__ ((unused)) UDF_INIT *initid,
   servers= memcached_servers_parse(args->args[0]);
   if (servers == NULL)
   {
+    pthread_mutex_unlock(&memc_servers_mutex);
     *is_null= 1;
     return 0;
   }
   rc= memcached_server_push(master_memc, servers);
   if (rc != MEMCACHED_SUCCESS)
   {
+    memcached_server_list_free(servers);
+    pthread_mutex_unlock(&memc_servers_mutex);
     *is_null= 1;
     return 0;
   }

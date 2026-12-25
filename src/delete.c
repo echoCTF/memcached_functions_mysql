@@ -46,7 +46,7 @@ long long memc_delete(UDF_INIT *initid,
 
   rc= memcached_delete(&container->memc,
                        args->args[0], (size_t)args->lengths[0],
-                       container->expiration);
+                       get_expiration(container, args));
 
   return (rc != MEMCACHED_SUCCESS) ? (long long) 0 : (long long) 1;
 }
@@ -89,7 +89,7 @@ long long memc_delete_by_key(UDF_INIT *initid,
   rc= memcached_delete_by_key(&container->memc,
                        args->args[0], (size_t)args->lengths[0],
                        args->args[1], (size_t)args->lengths[1],
-                       container->expiration);
+                       get_expiration(container, args));
 
   return (rc != MEMCACHED_SUCCESS) ? (long long) 0 : (long long) 1;
 }

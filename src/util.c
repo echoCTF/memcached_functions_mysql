@@ -129,27 +129,12 @@ memc_function_st *prepare_args(UDF_ARGS *args,
 	case MEMC_DELETE:
 	case MEMC_DELETE_BY_KEY:
     {
+	  /* the value can be different on every row, see get_expiration() */
 	  if (args->arg_count == max_args)
 	  {
-		  if (args->arg_type[max_args - 1] == STRING_RESULT)
-		  {
-			  container->expiration= (time_t)atoi(args->args[max_args -1]);
-		  }
-		  else if (args->arg_type[max_args - 1] == INT_RESULT)
-		  {
-			  container->expiration= *((time_t*)args->args[max_args -1]);
-		  }
-		  else
-		  {
-			  container->expiration= (time_t)0;
-		  }
-
+		  args->arg_type[max_args - 1]= INT_RESULT;
+		  container->expiration_arg= max_args - 1;
 	  }
-	  else
-	  {
-		  container->expiration= (time_t) 0;
-	  }
-	  //fprintf(stderr, "expiration %d\n", (int) container->expiration);
 	}
 	break;
 
@@ -167,6 +152,19 @@ memc_function_st *prepare_args(UDF_ARGS *args,
 
   //fprintf(stderr, "prepare_args finished\n");
   return container;
+}
+
+/*
+  Returns the expiration of the current row, 0 when it is not given or NULL.
+  To be called from the function itself, on the init function the arguments
+  that are not constants are always NULL.
+*/
+time_t get_expiration(memc_function_st *container, UDF_ARGS *args)
+{
+  if (container->expiration_arg == 0 || args->args[container->expiration_arg] == NULL)
+    return (time_t) 0;
+
+  return (time_t) *((long long *) args->args[container->expiration_arg]);
 }
 
 my_string_st *string_create(size_t string_size)

@@ -49,7 +49,7 @@ long long memc_replace(UDF_INIT *initid, UDF_ARGS *args,
   rc= memcached_replace(&container->memc,
                     args->args[0], (size_t)args->lengths[0],
                     args->args[1], (size_t)args->lengths[1],
-                    container->expiration, (uint16_t)0);
+                    get_expiration(container, args), (uint16_t)0);
 
   return (rc != MEMCACHED_SUCCESS) ? (long long) 0 : (long long) 1;
 
@@ -96,7 +96,7 @@ long long memc_replace_by_key(UDF_INIT *initid, UDF_ARGS *args,
                     args->args[0], (size_t)args->lengths[0],
                     args->args[1], (size_t)args->lengths[1],
                     args->args[2], (size_t)args->lengths[2],
-                    container->expiration, (uint16_t)0);
+                    get_expiration(container, args), (uint16_t)0);
 
   return (rc != MEMCACHED_SUCCESS) ? (long long) 0 : (long long) 1;
 

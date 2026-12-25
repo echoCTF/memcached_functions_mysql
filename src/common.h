@@ -11,7 +11,7 @@ int memc_get_servers(memcached_st *memc);
 typedef struct memc_function_st memc_function_st;
 struct memc_function_st {
   unsigned int offset;
-  time_t expiration;
+  uint expiration_arg; /* position of the expiration argument, 0 when not given */
   memcached_st memc;
   memcached_result_st results;
   my_string_st *stats_string;
@@ -20,6 +20,7 @@ struct memc_function_st {
 memc_function_st *prepare_args(UDF_ARGS *args,
                   char *message, int func_name,
                   uint min_args, uint max_args);
+time_t get_expiration(memc_function_st *container, UDF_ARGS *args);
 
 #define ERR_MSG "At least %d arguments must be specified: %s ";
 

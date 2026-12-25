@@ -72,7 +72,7 @@ long long memc_set(UDF_INIT *initid, UDF_ARGS *args,
   rc= memcached_set(&container->memc,
                     args->args[0], (size_t)args->lengths[0],
                     args->args[1], (size_t)args->lengths[1],
-                    container->expiration, (uint16_t)0);
+                    get_expiration(container, args), (uint16_t)0);
   if(rc!= MEMCACHED_SUCCESS)
     fprintf(stderr,"Couldn't store key: %s error was %s\n",
             args->args[0] ? args->args[0] : "(null)",
@@ -129,7 +129,7 @@ long long memc_set_by_key(UDF_INIT *initid, UDF_ARGS *args,
                            args->args[0], (size_t)args->lengths[0],
                            args->args[1], (size_t)args->lengths[1],
                            args->args[2], (size_t)args->lengths[2],
-                           container->expiration, (uint16_t)0);
+                           get_expiration(container, args), (uint16_t)0);
 
   return (rc != MEMCACHED_SUCCESS) ? (long long) 0 : (long long) 1;
 
@@ -174,7 +174,7 @@ long long memc_cas(UDF_INIT *initid, UDF_ARGS *args,
   rc= memcached_cas(&container->memc,
                     args->args[0], (size_t)args->lengths[0],
                     args->args[1], (size_t)args->lengths[1],
-                    container->expiration, (uint16_t)0,
+                    get_expiration(container, args), (uint16_t)0,
                     (uint64_t) strtol(args->args[2], (char **)NULL, 10));
 
 
@@ -220,7 +220,7 @@ long long memc_cas_by_key(UDF_INIT *initid, UDF_ARGS *args,
                     args->args[0], (size_t)args->lengths[0],
                     args->args[1], (size_t)args->lengths[1],
                     args->args[2], (size_t)args->lengths[2],
-                    container->expiration, (uint16_t)0,
+                    get_expiration(container, args), (uint16_t)0,
                     (uint64_t) strtol(args->args[3], (char **)NULL, 10));
 
   return (rc != MEMCACHED_SUCCESS) ? (long long) 0 : (long long) 1;

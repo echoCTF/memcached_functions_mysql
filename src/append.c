@@ -59,7 +59,7 @@ long long memc_append(UDF_INIT *initid,
   rc= memcached_append(&container->memc,
                        args->args[0], (size_t)args->lengths[0],
                        args->args[1], (size_t)args->lengths[1],
-                       container->expiration, (uint16_t)0);
+                       get_expiration(container, args), (uint16_t)0);
 
   return (rc != MEMCACHED_SUCCESS) ? (long long) 0 : (long long) 1;
 }
@@ -115,7 +115,7 @@ long long memc_append_by_key(UDF_INIT *initid,
                               args->args[0], (size_t)args->lengths[0],
                               args->args[1], (size_t)args->lengths[1],
                               args->args[2], (size_t)args->lengths[2],
-                              container->expiration, (uint16_t)0);
+                              get_expiration(container, args), (uint16_t)0);
 
   return (rc != MEMCACHED_SUCCESS) ? (long long) 0 : (long long) 1;
 }

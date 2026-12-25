@@ -99,6 +99,11 @@ long long memc_servers_set(__attribute__ ((unused)) UDF_INIT *initid,
   memcached_server_st *servers;
   uint version;
 
+  if (args->args[0] == NULL)
+  {
+    *is_null= 1;
+    return 0;
+  }
 
   pthread_mutex_lock(&memc_servers_mutex);
 
